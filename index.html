@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Closeout report for the optional payment-on-file publish gate — architecture, customer journey, data contract, gate mechanics, and findings.">
+<title>Optional Payment-on-File Publish Gate — Closeout</title>
+<style>
+/* ============ FONTS (injected) ============ */
+@font-face{font-family:"Space Grotesk Med";font-weight:500;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+@font-face{font-family:"Space Grotesk SB";font-weight:600;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+
+:root{
+  --ground:#0E1512;      /* deep freight green-black */
+  --ground-2:#141C18;
+  --paper:#F5F3EC;       /* warm neutral paper */
+  --paper-2:#EAE7DC;
+  --ink:#1A211E;         /* green-biased near-black */
+  --ink-soft:#39433E;
+  --muted:#697570;       /* green-biased grey */
+  --line:#D6D2C6;
+  --line-strong:#BEB9AA;
+  --pass:#00926A;        /* clear / gate open */
+  --pass-bright:#00B37E;
+  --crit:#C43A3E;
+  --crit-bg:#FBECEC;
+  --warn:#B87514;
+  --warn-bg:#FAF1DE;
+  --info:#3C6FD1;
+  --info-bg:#EAF0FC;
+  --clean:#3E7A5E;
+  --clean-bg:#E7F1EB;
+
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --display:"Space Grotesk SB","Space Grotesk Med",system-ui,sans-serif;
+  --label:"Space Grotesk Med",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono","Menlo",monospace;
+
+  --measure:69ch;
+  --pad:clamp(20px,5vw,64px);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:var(--pass);color:#fff}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.reading{max-width:var(--measure)}
+
+/* ---- type scale ---- */
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.08;text-wrap:balance;color:var(--ink);margin:0}
+h2{font-size:clamp(1.55rem,3.4vw,2.3rem);letter-spacing:-.015em}
+h3{font-size:clamp(1.15rem,2.1vw,1.42rem);letter-spacing:-.01em;margin-top:0}
+h4{font-family:var(--label);font-weight:500;font-size:.98rem;letter-spacing:-.005em}
+p{margin:0 0 1.05em}
+a{color:var(--pass);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pass) 35%,transparent)}
+a:hover{border-bottom-color:var(--pass)}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+code,.mono{font-family:var(--mono);font-size:.84em;background:var(--paper-2);
+  padding:.08em .38em;border-radius:3px;color:var(--ink-soft);white-space:nowrap}
+.eyebrow{font-family:var(--label);font-weight:500;text-transform:uppercase;
+  letter-spacing:.16em;font-size:.7rem;color:var(--muted)}
+
+/* ============ HERO ============ */
+.hero{background:var(--ground);color:#EDEFE9;padding:clamp(48px,9vw,104px) 0 clamp(40px,7vw,80px);
+  position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{color:#7FA898}
+.hero h1{font-family:var(--display);font-weight:600;
+  font-size:clamp(2.2rem,6.4vw,4.35rem);line-height:1.02;letter-spacing:-.03em;
+  color:#F6F8F3;margin:.34em 0 .1em;max-width:16ch;text-wrap:balance}
+.hero .sub{font-family:var(--serif);font-size:clamp(1.02rem,2vw,1.28rem);
+  color:#AEBEB6;max-width:56ch;line-height:1.55;margin:.6em 0 0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;
+  font-family:var(--label);font-size:.78rem;letter-spacing:.02em;color:#8FA79C}
+.hero-meta b{color:#D7E2DC;font-weight:500}
+
+/* the "route" — a shipping line from onboard to publish, with a gate node */
+.route{position:absolute;inset:0;z-index:1;opacity:.5}
+
+/* verdict chip in hero */
+.verdict{display:inline-flex;align-items:center;gap:12px;margin-top:30px;
+  background:color-mix(in srgb,var(--pass-bright) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--pass-bright) 45%,transparent);
+  padding:11px 20px 11px 16px;border-radius:100px}
+.verdict .dot{width:11px;height:11px;border-radius:50%;background:var(--pass-bright);
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--pass-bright) 70%,transparent);
+  animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pass-bright) 55%,transparent)}
+  70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.verdict .vt{font-family:var(--label);font-weight:500;font-size:.86rem;
+  letter-spacing:.04em;color:#EAF6F0}
+.verdict .vt b{color:#fff;font-weight:600}
+@media(prefers-reduced-motion:reduce){.dot{animation:none!important}}
+
+/* ============ SECTION SCAFFOLD ============ */
+section{padding:clamp(46px,7vw,88px) 0;border-top:1px solid var(--line)}
+section:nth-of-type(even){background:linear-gradient(180deg,#FBFAF5,var(--paper))}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+.sec-num{font-family:var(--label);font-weight:500;font-size:.82rem;color:var(--pass);
+  letter-spacing:.04em;flex:none;padding-top:.4em}
+.sec-head h2{flex:1}
+.lede{font-size:1.14rem;line-height:1.56;color:var(--ink-soft);max-width:var(--measure);margin-bottom:1.4em}
+.lede strong{color:var(--ink)}
+
+/* ---- callout: the one-line verdict block ---- */
+.callout{border-left:3px solid var(--pass);background:var(--clean-bg);
+  padding:18px 22px;border-radius:0 8px 8px 0;margin:26px 0;max-width:var(--measure)}
+.callout.warnbar{border-color:var(--warn);background:var(--warn-bg)}
+.callout.critbar{border-color:var(--crit);background:var(--crit-bg)}
+.callout p:last-child{margin:0}
+.callout .k{font-family:var(--label);font-weight:500;text-transform:uppercase;
+  letter-spacing:.1em;font-size:.68rem;color:var(--muted);display:block;margin-bottom:5px}
+
+/* ============ ARCHITECTURE DIAGRAM ============ */
+.arch{background:var(--ground);color:#E4E9E4;border-radius:14px;
+  padding:clamp(22px,4vw,40px);margin-top:8px;overflow-x:auto}
+.arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;min-width:640px}
+.node{border:1px solid #2A362F;background:#141D18;border-radius:10px;padding:15px 16px}
+.node.gate{border-color:var(--pass-bright);background:color-mix(in srgb,var(--pass-bright) 9%,#141D18)}
+.node .role{font-family:var(--label);font-weight:500;font-size:.64rem;letter-spacing:.12em;
+  text-transform:uppercase;color:#7FA898;margin-bottom:7px}
+.node .nm{font-family:var(--display);font-weight:600;font-size:1rem;color:#F1F5F0;letter-spacing:-.01em}
+.node .desc{font-family:var(--serif);font-size:.82rem;line-height:1.42;color:#9EB0A8;margin-top:6px}
+.node .tag{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:.66rem;
+  color:#C7D4CD;background:#1E2A24;padding:2px 7px;border-radius:4px}
+.edges{margin-top:22px;border-top:1px dashed #2E3A33;padding-top:20px}
+.edge{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:12px 20px;
+  padding:8px 0;border-bottom:1px solid #1E2823;align-items:baseline}
+.edge:last-child{border-bottom:0}
+.edge .path{font-family:var(--label);font-weight:500;font-size:.82rem;color:#D7E2DC}
+.edge .path .ar{color:var(--pass-bright);padding:0 4px}
+.edge .load{font-family:var(--serif);font-size:.86rem;color:#A7B8B0;line-height:1.45}
+.edge .load code{background:#1E2A24;color:#CBE0D5;border:0}
+
+/* ============ JOURNEY STEPS ============ */
+.journey{counter-reset:step;margin-top:8px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:0 26px;padding:0 0 6px}
+.rail{position:relative;width:46px;display:flex;flex-direction:column;align-items:center}
+.rail .mk{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--paper);border:2px solid var(--line-strong);
+  font-family:var(--display);font-weight:600;font-size:1.02rem;color:var(--ink-soft);z-index:2}
+.step.gate .rail .mk{border-color:var(--pass);color:var(--pass);
+  background:var(--clean-bg);box-shadow:0 0 0 5px color-mix(in srgb,var(--pass) 12%,transparent)}
+.step.block .rail .mk{border-color:var(--crit);color:var(--crit);background:var(--crit-bg)}
+.rail .line{flex:1;width:2px;background:var(--line-strong);margin:4px 0 0}
+.step:last-child .rail .line{display:none}
+.step .body{padding:0 0 30px;min-width:0}
+.step .body h3{margin-bottom:4px}
+.step .who{font-family:var(--label);font-weight:500;font-size:.7rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--pass);margin-bottom:9px}
+.step.block .who{color:var(--crit)}
+.step .body p{font-size:.98rem;margin-bottom:.7em;max-width:var(--measure)}
+.fields{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.field{font-family:var(--mono);font-size:.72rem;background:var(--paper-2);
+  border:1px solid var(--line);color:var(--ink-soft);padding:3px 9px;border-radius:5px;white-space:nowrap}
+.field b{color:var(--pass);font-weight:600}
+.srcref{font-family:var(--mono);font-size:.73rem;color:var(--muted);margin-top:8px}
+.srcref .repo{color:var(--ink-soft)}
+
+/* ============ TABLES ============ */
+.tbl-scroll{overflow-x:auto;margin:8px 0 4px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:640px;background:#fff}
+thead th{font-family:var(--label);font-weight:500;text-align:left;font-size:.7rem;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  background:var(--paper-2);padding:12px 15px;border-bottom:1px solid var(--line-strong);
+  white-space:nowrap;position:sticky;top:0}
+tbody td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#FCFBF7}
+table code{background:var(--paper-2);white-space:nowrap;font-size:.86em}
+td .fld{font-family:var(--mono);font-size:.82em;color:var(--ink);font-weight:600;white-space:nowrap}
+td .ty{font-family:var(--mono);font-size:.76rem;color:var(--info)}
+
+/* ============ GATE MECHANICS ============ */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.path-card{border:1px solid var(--line);border-radius:11px;padding:20px;background:#fff}
+.path-card .pl{font-family:var(--label);font-weight:500;font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.path-card h4{font-family:var(--display);font-weight:600;font-size:1.08rem;margin-bottom:8px}
+.path-card p{font-size:.88rem;margin-bottom:.6em;color:var(--ink-soft)}
+.path-card .status{display:inline-flex;align-items:center;gap:7px;font-family:var(--label);
+  font-weight:500;font-size:.76rem;padding:4px 11px;border-radius:100px;margin-top:4px}
+.st-gate{background:var(--clean-bg);color:var(--pass)}
+.st-exempt{background:var(--info-bg);color:var(--info)}
+.st-closed{background:var(--warn-bg);color:var(--warn)}
+.path-card .src{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:10px}
+
+.contract-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.cbox{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#fff}
+.cbox .h{font-family:var(--label);font-weight:500;font-size:.72rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.cbox pre{font-family:var(--mono);font-size:.78rem;line-height:1.55;margin:0;
+  white-space:pre-wrap;color:var(--ink)}
+.cbox .c402{color:var(--crit);font-weight:600}
+.cbox .ck{color:var(--info)}
+.cbox .cs{color:var(--pass)}
+
+/* ============ FINDINGS ============ */
+.sev-legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 26px;
+  font-family:var(--label);font-size:.76rem}
+.sev-legend span{display:inline-flex;align-items:center;gap:7px;color:var(--ink-soft)}
+.sw{width:11px;height:11px;border-radius:3px;flex:none}
+.sw.crit{background:var(--crit)}.sw.warn{background:var(--warn)}
+.sw.info{background:var(--info)}.sw.clean{background:var(--clean)}
+
+.finding{border:1px solid var(--line);border-radius:12px;background:#fff;
+  margin-bottom:16px;overflow:hidden;display:grid;grid-template-columns:5px 1fr}
+.finding .stripe{background:var(--muted)}
+.finding.crit .stripe{background:var(--crit)}
+.finding.warn .stripe{background:var(--warn)}
+.finding.info .stripe{background:var(--info)}
+.finding.clean .stripe{background:var(--clean)}
+.finding .inner{padding:20px 24px}
+.finding .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:11px}
+.badge{font-family:var(--label);font-weight:500;font-size:.66rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:3px 10px;border-radius:5px}
+.badge.crit{background:var(--crit-bg);color:var(--crit)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.info{background:var(--info-bg);color:var(--info)}
+.badge.clean{background:var(--clean-bg);color:var(--clean)}
+.badge.cat{background:var(--paper-2);color:var(--muted)}
+.finding .fid{font-family:var(--label);font-weight:500;font-size:.72rem;color:var(--muted);
+  margin-left:auto;letter-spacing:.03em}
+.finding h4{font-family:var(--display);font-weight:600;font-size:1.12rem;line-height:1.25;
+  letter-spacing:-.01em;margin-bottom:10px}
+.finding .loc{font-family:var(--mono);font-size:.76rem;color:var(--ink-soft);
+  background:var(--paper);display:inline-block;padding:4px 9px;border-radius:5px;
+  margin-bottom:12px;border:1px solid var(--line)}
+.finding .loc .r{color:var(--pass)}
+.finding p{font-size:.92rem;margin-bottom:.7em}
+.finding .row{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:12px;
+  font-size:.9rem;align-items:baseline}
+.finding .row .rk{font-family:var(--label);font-weight:500;font-size:.66rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted);padding-top:.15em}
+.finding .row .rv{color:var(--ink-soft)}
+.finding .row .rv.fix{color:var(--ink)}
+
+.clean-strip{border:1px dashed var(--line-strong);border-radius:11px;background:var(--clean-bg);
+  padding:20px 24px;margin-top:8px}
+.clean-strip h4{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--clean);
+  margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.clean-strip ul{margin:0;padding-left:1.2em}
+.clean-strip li{font-size:.9rem;margin-bottom:.4em;color:var(--ink-soft)}
+.clean-strip li strong{color:var(--ink)}
+
+/* ============ ACTION ITEMS ============ */
+.actions{display:grid;gap:22px;margin-top:8px}
+.act-group{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.act-group .gh{padding:15px 22px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--line)}
+.act-group.must .gh{background:var(--crit-bg)}
+.act-group.should .gh{background:var(--warn-bg)}
+.act-group.defer .gh{background:var(--info-bg)}
+.gh .gt{font-family:var(--display);font-weight:600;font-size:1.08rem}
+.gh .gc{font-family:var(--label);font-weight:500;font-size:.72rem;color:var(--muted);margin-left:auto}
+.act-list{padding:6px 0}
+.act{display:grid;grid-template-columns:26px 1fr auto;gap:0 14px;padding:12px 22px;align-items:start;
+  border-bottom:1px solid var(--line)}
+.act:last-child{border-bottom:0}
+.act .box{width:18px;height:18px;border:2px solid var(--line-strong);border-radius:5px;margin-top:2px}
+.act.must .box{border-color:var(--crit)}
+.act.done .box{border-color:var(--pass);background:var(--pass);color:#fff;
+  display:grid;place-items:center;font-size:.72rem;line-height:1;font-family:var(--label)}
+.act.done .txt{color:var(--muted)}
+.act.done .txt b{color:var(--ink-soft)}
+.act.done .tag2{color:var(--pass)}
+.act .txt{font-size:.94rem;line-height:1.5}
+.act .txt b{font-weight:600}
+.act .txt .m{font-family:var(--mono);font-size:.8em;color:var(--muted)}
+.act .tag2{font-family:var(--label);font-weight:500;font-size:.66rem;letter-spacing:.05em;
+  color:var(--muted);white-space:nowrap;padding-top:.2em}
+
+/* ============ RISKS ============ */
+.risks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:8px}
+.risk{border:1px solid var(--line);border-left:3px solid var(--info);border-radius:0 10px 10px 0;
+  padding:18px 20px;background:#fff}
+.risk h4{font-family:var(--display);font-weight:600;font-size:1.02rem;margin-bottom:8px}
+.risk p{font-size:.89rem;margin:0;color:var(--ink-soft)}
+.risk .q{font-family:var(--label);font-weight:500;font-size:.68rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--info);margin-bottom:8px}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ground);color:#93A69D;padding:40px 0 52px;font-size:.82rem;
+  font-family:var(--label)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:baseline}
+footer b{color:#D7E2DC;font-weight:500}
+footer .repos{display:flex;flex-wrap:wrap;gap:8px}
+footer .repos code{font-family:var(--mono);font-size:.74rem;background:#1B2620;color:#B7C8BF;
+  border:0;padding:3px 8px;border-radius:4px}
+
+@media(max-width:640px){
+  body{font-size:16px}
+  .step{grid-template-columns:auto 1fr;gap:0 16px}
+  .rail{width:38px}.rail .mk{width:36px;height:36px;font-size:.9rem}
+  .finding .row{grid-template-columns:1fr}
+  .finding .fid{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <svg class="route" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#1C3A2E"/><stop offset=".55" stop-color="#1C3A2E"/>
+        <stop offset=".56" stop-color="#00B37E"/><stop offset="1" stop-color="#00B37E"/>
+      </linearGradient>
+    </defs>
+    <path d="M-20 300 C 220 300 260 150 470 150 C 640 150 660 260 860 260 C 1010 260 1080 120 1240 120"
+      fill="none" stroke="url(#rg)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
+    <circle cx="60" cy="300" r="6" fill="#2E5647"/>
+    <circle cx="470" cy="150" r="6" fill="#2E5647"/>
+    <g>
+      <circle cx="675" cy="255" r="15" fill="#0E1512" stroke="#00B37E" stroke-width="2"/>
+      <path d="M669 255 l4 4 l8 -9" fill="none" stroke="#00B37E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="1160" cy="120" r="6" fill="#00B37E"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Motion · Engineering Closeout · 2026-07-05</div>
+    <h1>The Optional Payment-on-File Publish Gate</h1>
+    <p class="sub">Card-less shippers can now sign up, explore, and draft. The bill comes due at one
+      checkpoint — the moment a draft goes live on the load board. This is the definitive read on how
+      that gate works across five repositories, and what must be true before the flag flips.</p>
+    <div class="verdict">
+      <span class="dot"></span>
+      <span class="vt">Verdict &nbsp;·&nbsp; <b>Ship-ready</b> — the gate is sound; both blockers the sweep found are now fixed</span>
+    </div>
+    <div class="hero-meta">
+      <span>Feature flag <b>PAYMENT_GATE_ENABLED</b> · off = full no-op</span>
+      <span>Repos touched <b>5</b> + rate service</span>
+      <span>Blockers <b>2 found · 2 fixed</b> · 6 minor</span>
+      <span>Rate-engine work <b>None</b></span>
+    </div>
+  </div>
+</div>
+
+<!-- 1 · EXECUTIVE SUMMARY -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Executive summary</h2></div>
+    <div class="reading">
+      <p class="lede">The feature is <strong>architecturally sound and largely clean.</strong> Six
+      backend/mobile/BFF phases landed behind a single global kill-switch, each recon-swept, built, verified,
+      and adversarially reviewed. The core gate — one payment predicate, a TOCTOU-safe row lock, a closed
+      PATCH bypass, a super-admin exemption, and a genuine config-only flag — held up under an aggressive
+      security and authorization review.</p>
+
+      <p>Adversarial verification narrowed a large raw finding list down to <strong>two real, confirmed
+      defects</strong>, both in the dashboard and both flip-blocking: an <strong>open redirect</strong> in the
+      new post-login promote route (a backslash slipped past the redirect-safety helper), and an
+      <strong>admin-copy leak</strong> where a card-less shipper unpublishing their own quote was told, in the
+      third person, that "this shipper has no payment method on file." <strong>Both have now been fixed and
+      regression-tested</strong> (backslash rejected in <code>safe-redirect.ts</code>; the unpublish warning
+      gated on <code>isAdmin</code> and threaded through all three mount sites). Everything else is a minor UX
+      inconsistency, a latent contract-drift guard, or a pre-existing gap adjacent to the new code — none of it
+      a regression the gate introduced.</p>
+
+      <div class="callout">
+        <span class="k">One-line verdict</span>
+        <p><strong>Ship-ready.</strong> Both dashboard blockers are fixed. Two rollout preconditions remain —
+        already in the open PRs — before the flag flips.</p>
+      </div>
+
+      <h4 style="margin:30px 0 12px">Flag-flip preconditions</h4>
+      <p>Two of the four are done; two remain before the flag is enabled:</p>
+      <div class="fields" style="gap:8px">
+        <span class="field"><b>&check;</b>&nbsp; Backslash open-redirect fixed in <code>safe-redirect.ts</code></span>
+        <span class="field"><b>&check;</b>&nbsp; Unpublish-dialog admin leak gated on <code>isAdmin</code></span>
+        <span class="field"><b>3</b>&nbsp; D19 stale-cookie redirect-loop fix deployed (in dashboard PR)</span>
+        <span class="field"><b>4</b>&nbsp; Mobile add-card sheet (4b) shipped &amp; adopted (in mobile PR)</span>
+      </div>
+      <p style="margin-top:14px">Plus the operational gates: expired-card cohort sized and comms sent
+      (§8.14), and staged enablement — <strong>gate ON first, then flip ON</strong>; the
+      <code>{flip ON, gate OFF}</code> half-state is never permitted.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · ARCHITECTURE -->
+<section id="architecture">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Architecture at a glance</h2></div>
+    <p class="lede">Five repositories plus one external service. Pricing is computed entirely
+    <em>upstream</em> of the gate; the gate itself lives in exactly one place — Rails, at the draft&nbsp;→&nbsp;pending
+    transition. Every client is a consumer of the same <code>402</code> contract.</p>
+
+    <div class="arch">
+      <div class="arch-grid">
+        <div class="node">
+          <div class="role">Client · Web</div><div class="nm">motion-dashboard</div>
+          <div class="desc">Next.js. Intercepts 402, launches add-card, retries. Owns the banner + D23 admin indicator.</div>
+          <div class="tag">use-publish-gate.ts</div>
+        </div>
+        <div class="node">
+          <div class="role">Client · Mobile</div><div class="nm">motion-mobile-app</div>
+          <div class="desc">Expo/RN. Typed PaymentRequiredError → add-card sheet → retry. PM pre-flight.</div>
+          <div class="tag">client.ts · errors.ts</div>
+        </div>
+        <div class="node">
+          <div class="role">Proxy</div><div class="nm">motion-mobile-bff</div>
+          <div class="desc">Bun/Hono. Stateless pass-through. Forwards 402 + meta byte-for-byte.</div>
+          <div class="tag">lib/proxy.ts</div>
+        </div>
+        <div class="node gate">
+          <div class="role">Gate · Authority</div><div class="nm">motion-backend</div>
+          <div class="desc">Rails. THE gate: PublishPaymentGate at quotes#accept + relist!. Emits the 402.</div>
+          <div class="tag">✓ PublishPaymentGate</div>
+        </div>
+        <div class="node">
+          <div class="role">Pricing</div><div class="nm">motion-rate-service</div>
+          <div class="desc">Python/FastAPI. stops + vehicle_class → price. Zero payment awareness, by design.</div>
+          <div class="tag">no gate logic</div>
+        </div>
+        <div class="node">
+          <div class="role">Docs</div><div class="nm">motion-qa-docs</div>
+          <div class="desc">MkDocs. Flag-ON test rows for every new path across 6 chapters.</div>
+          <div class="tag">§4.21 · 16.13 · 26.6</div>
+        </div>
+      </div>
+
+      <div class="edges">
+        <div class="edge">
+          <div class="path">dashboard <span class="ar">→</span> backend</div>
+          <div class="load">Publish (<code>POST /quotes/:id/accept</code>). On block, receives <code>402</code> with
+            <code>meta.error_code</code> + <code>payment_state</code>. Reads <code>payment_setup_required</code> from the session.</div>
+        </div>
+        <div class="edge">
+          <div class="path">mobile <span class="ar">→</span> BFF <span class="ar">→</span> backend</div>
+          <div class="load">Same accept endpoint, proxied. BFF reshapes nothing on non-2xx — the 402 body survives intact.</div>
+        </div>
+        <div class="edge">
+          <div class="path">dashboard/mobile <span class="ar">→</span> rate-service</div>
+          <div class="load">Draft-time price only (<code>POST /rates/calculate</code> → <code>rate_request_reference</code>). Happens <em>before</em> the gate, regardless of card state.</div>
+        </div>
+        <div class="edge">
+          <div class="path">backend <span class="ar">→</span> rate-service</div>
+          <div class="load">Rate sync (<code>SyncRateRequestJob</code>) upserts <code>CalculatedRate</code>. Inside accept it runs <em>after</em> the gate — a blocked publish never reaches it.</div>
+        </div>
+        <div class="edge">
+          <div class="path">backend <span class="ar">→</span> all clients</div>
+          <div class="load">Session payload carries <code>payment_setup_required</code> + <code>payment_state</code>; PM list carries <code>is_usable</code>. One vocabulary, three consumers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · CUSTOMER JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The customer journey, end to end</h2></div>
+    <p class="lede">Follow one card-less shipper from signup to a live load. The gate fires exactly once —
+    at step 5 — and the whole recovery loop exists to get them past it without leaving the flow.</p>
+
+    <div class="journey">
+      <div class="step">
+        <div class="rail"><div class="mk">1</div><div class="line"></div></div>
+        <div class="body">
+          <div class="who">Shipper · Signup &amp; onboarding</div>
+          <h3>Reach the dashboard without a card</h3>
+          <p>The shipper signs up and lands in the Onboarding Hub. Under the flag, the payment task is flipped
+          to <code>optional: true</code> (mirroring the carrier <code>stripe_connect_task</code> precedent), so it no
+          longer sets <code>blocking_dashboard</code>. The <code>AuthGate</code> lets them through to explore.</p>
+          <div class="fields">
+            <span class="field">payment_method_task <b>optional: true</b></span>
+            <span class="field">blocking_dashboard <b>false</b></span>
+          </div>
+          <div class="srcref"><span class="repo">motion-backend</span> · app/services/onboarding/task_status.rb</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="mk">2</div><div class="line"></div></div>
+        <div class="body">
+          <div class="who">Shipper · Quote creation</div>
+          <h3>Create a draft &amp; get a price</h3>
+          <p>They build a quote. The client calls the rate service (<code>POST /rates/calculate</code>), gets a
+          <code>rate_request_reference</code>, then Rails creates the <strong>draft</strong> with that reference and
+          <code>rate_synced: false</code>, enqueuing an async sync. Draft creation never blocks on payment — a
+          card-less <code>draft_created_card_less</code> telemetry event fires but is purely observational.</p>
+          <div class="fields">
+            <span class="field">status <b>draft</b></span>
+            <span class="field">rate_request_reference</span>
+            <span class="field">rate_synced <b>false</b></span>
+          </div>
+          <div class="srcref"><span class="repo">motion-backend</span> · quote_creation_service.rb:96–151 · quotes_controller.rb#create</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="mk">3</div><div class="line"></div></div>
+        <div class="body">
+          <div class="who">System · Background</div>
+          <h3>Rate syncs in the background</h3>
+          <p><code>SyncRateRequestJob</code> fetches the computed rate and upserts a <code>CalculatedRate</code>,
+          mirroring pricing onto the quote while it is still <code>draft</code>/<code>pending</code>. This runs
+          identically for carded and card-less orgs — the rate service has no idea payment exists.</p>
+          <div class="fields">
+            <span class="field">CalculatedRate.upsert_from_rate_service</span>
+            <span class="field">rate_synced → <b>true</b></span>
+          </div>
+          <div class="srcref"><span class="repo">motion-backend</span> · sync_rate_request_job.rb · calculated_rate.rb:26–51</div>
+        </div>
+      </div>
+
+      <div class="step block">
+        <div class="rail"><div class="mk">5</div><div class="line"></div></div>
+        <div class="body">
+          <div class="who">Shipper · Publish → BLOCKED</div>
+          <h3>Hit Publish — the gate returns 402</h3>
+          <p>They click Publish (draft&nbsp;→&nbsp;pending) via <code>QuotesController#accept</code>. <strong>Before any
+          rate round-trip</strong>, the gate checks <code>PublishPaymentGate.payment_state_for(organization)</code>.
+          Card-less → it returns immediately with HTTP <code>402</code> and a machine-readable
+          <code>meta</code>. No wasted rate-service call; the draft stays exactly as it was.</p>
+          <div class="fields">
+            <span class="field crit-fld">HTTP <b style="color:var(--crit)">402</b></span>
+            <span class="field">error_code <b>payment_method_required</b></span>
+            <span class="field">payment_state <b>none</b></span>
+          </div>
+          <div class="srcref"><span class="repo">motion-backend</span> · quotes_controller.rb:218–236 (gate, pre-check) → :274–289 (with_lock TOCTOU re-check)</div>
+        </div>
+      </div>
+
+      <div class="step gate">
+        <div class="rail"><div class="mk">6</div><div class="line"></div></div>
+        <div class="body">
+          <div class="who">Shipper · Recovery</div>
+          <h3>Add a card, in-flow, and retry</h3>
+          <p>The client treats the <code>402</code> as a <em>normal response</em>, not a thrown error. It branches
+          on <code>payment_state</code>: <code>none</code>/<code>expired</code> opens the existing
+          <code>AddPaymentMethodDialog</code>; <code>pending_verification</code> (ACH) shows "being verified" with
+          <strong>no</strong> retry loop. On card success it does an authoritative
+          <code>refreshUserFromServer()</code> then a single explicit <code>retry()</code> of the original publish —
+          not a poll.</p>
+          <div class="fields">
+            <span class="field">AddPaymentMethodDialog</span>
+            <span class="field">refreshUserFromServer()</span>
+            <span class="field">retry() <b>×1</b></span>
+          </div>
+          <div class="srcref"><span class="repo">motion-dashboard</span> · hooks/use-publish-gate.ts · <span class="repo">motion-mobile-app</span> · add-card-sheet.tsx</div>
+        </div>
+      </div>
+
+      <div class="step gate">
+        <div class="rail"><div class="mk">7</div><div class="line"></div></div>
+        <div class="body">
+          <div class="who">Shipper · Published</div>
+          <h3>The retry passes the gate — load goes live</h3>
+          <p>With a usable card, the gate short-circuits to "allowed." Now accept proceeds:
+          inline rate-sync if still unsynced, <code>publishable?</code> check, then the <code>with_lock</code>
+          transition to <code>pending</code> and the load-board broadcast. The quote is live.</p>
+          <div class="fields">
+            <span class="field">status <b>pending</b></span>
+            <span class="field">load_board_signal</span>
+          </div>
+          <div class="srcref"><span class="repo">motion-backend</span> · quotes_controller.rb#accept:242–289</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="mk">B</div><div class="line"></div></div>
+        <div class="body">
+          <div class="who">Super-admin · On-behalf &amp; relist</div>
+          <h3>Admins are exempt — but warned (D23)</h3>
+          <p>Super-admins bypass the <code>402</code> entirely so they can accept or relist on a shipper's behalf.
+          To avoid acting blind, the serializer exposes <code>payment_setup_required</code>/<code>payment_state</code> on
+          the admin-viewable quote, driving a banner + an accept-step warning: "this shipper has no payment
+          method on file." <strong>Relist</strong> (<code>CancelLoadService#relist!</code>) is super-admin-only and
+          exempt by design — its gate call site is a tested no-op; a relisted quote was already
+          <code>rate_synced</code>, so no re-sync occurs.</p>
+          <div class="fields">
+            <span class="field">super_admin? <b>exempt</b></span>
+            <span class="field">payment_gate_visible?</span>
+          </div>
+          <div class="srcref"><span class="repo">motion-backend</span> · show_serializer.rb:164–197 · cancel_load_service.rb:191–221</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="rail"><div class="mk">✦</div></div>
+        <div class="body">
+          <div class="who">Everywhere · The banner &amp; the flag</div>
+          <h3>The persistent nudge, and the master switch</h3>
+          <p>A global <code>PaymentGateBanner</code> mounts on all shipper surfaces, driven purely by the
+          session refresh (existing 60s cadence) — it never touches quote or rate endpoints. All of it —
+          the onboarding flip, the gate, the banner, every serializer field — is gated by one ENV flag.
+          <strong>Flag off = byte-identical to today.</strong> Rollback is a config change, not a deploy.</p>
+          <div class="fields">
+            <span class="field">PaymentGateBanner</span>
+            <span class="field">FeatureFlags.payment_gate_enabled?</span>
+          </div>
+          <div class="srcref"><span class="repo">motion-dashboard</span> · payment-gate-banner.tsx · <span class="repo">motion-backend</span> · feature_flags.rb</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · DATA MODEL / CONTRACT -->
+<section id="contract">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>The data model &amp; contract</h2></div>
+    <p class="lede">Every client reads the same server-authored fields. Crucially,
+    <code>payment_state</code> in the <code>402</code> meta and <code>payment_state</code> on the serializer are the
+    <strong>same derivation function</strong> — the banner signal can never contradict the gate signal.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Field</th><th>Type</th><th>Produced by</th><th>Consumed by</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="fld">payment_setup_required</span></td>
+            <td><span class="ty">boolean</span></td>
+            <td>UserSerializer.selected_organization · Quotes::ShowSerializer</td>
+            <td>Dashboard banner, mobile banner, D23 admin indicator</td>
+            <td>Negation of "has a usable PM." One boolean drives banner + disabled-CTA.</td>
+          </tr>
+          <tr>
+            <td><span class="fld">payment_state</span></td>
+            <td><span class="ty">"none" | "expired" | "pending_verification"</span></td>
+            <td>PublishPaymentGate.payment_state_for (single source)</td>
+            <td>402 meta &amp; serializer alike; clients branch on it</td>
+            <td>Tri-state. Precedence: pending_verification &gt; expired &gt; none.</td>
+          </tr>
+          <tr>
+            <td><span class="fld">error_code</span></td>
+            <td><span class="ty">"payment_method_required"</span></td>
+            <td>render_error meta (api_response.rb)</td>
+            <td>Discriminator for the 402 branch on every client</td>
+            <td>The machine-readable "this is the publish gate" marker.</td>
+          </tr>
+          <tr>
+            <td><span class="fld">is_usable</span></td>
+            <td><span class="ty">boolean</span></td>
+            <td>PaymentMethodSerializer (= <code>pm.usable?</code>)</td>
+            <td>Dashboard PM filter · mobile pre-flight</td>
+            <td>Per-PM: not deleted &amp; verified &amp; not expired. Basis of pre-flight.</td>
+          </tr>
+          <tr>
+            <td><span class="fld">has_usable_payment_method?</span></td>
+            <td><span class="ty">boolean (Ruby)</span></td>
+            <td>Organization model (D3 predicate)</td>
+            <td>The gate, onboarding-complete, banner — one predicate</td>
+            <td>Any PM satisfying <code>usable?</code>. The single truth everywhere.</td>
+          </tr>
+          <tr>
+            <td><span class="fld">onboarding_blocking_dashboard</span></td>
+            <td><span class="ty">boolean</span></td>
+            <td>Onboarding::TaskStatus (payment task now optional)</td>
+            <td>Web + mobile AuthGate; SSR cookie</td>
+            <td>No longer set by the payment task under the flag → card-less shippers reach the app.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:26px">
+      <span class="k">Contract rule</span>
+      <p>Clients localize from <code>error_code</code> / <code>payment_state</code> and must
+      <strong>never</strong> render the backend's English <code>status.message</code> verbatim. Copy lives in each
+      client's i18n catalog (en/ar/es/fr), mirrored across web (next-intl) and mobile (i18next).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · GATE MECHANICS -->
+<section id="mechanics">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>The gate mechanics</h2></div>
+    <p class="lede">There are exactly <strong>three</strong> ways a quote could move draft&nbsp;→&nbsp;pending. The
+    review's central job was proving the gate covers all three. It does.</p>
+
+    <div class="paths">
+      <div class="path-card">
+        <div class="pl">Path A</div>
+        <h4>QuotesController#accept</h4>
+        <p>The one publish endpoint every client uses. Gate runs as a cheap pre-check, then again inside
+        <code>with_lock</code> to close the TOCTOU window.</p>
+        <span class="status st-gate">● Gated · 402</span>
+        <div class="src">quotes_controller.rb:218–289</div>
+      </div>
+      <div class="path-card">
+        <div class="pl">Path B</div>
+        <h4>CancelLoadService#relist!</h4>
+        <p>Re-lists a cancelled load. Reachable only via <code>#call</code>, which is super-admin-only, so the
+        gate is a documented, tested no-op. Already <code>rate_synced</code>; no re-sync.</p>
+        <span class="status st-exempt">● Exempt · admin-only</span>
+        <div class="src">cancel_load_service.rb:191–221</div>
+      </div>
+      <div class="path-card">
+        <div class="pl">Path C</div>
+        <h4>QuotesController#update (PATCH)</h4>
+        <p>A latent bypass: <code>status</code> was mass-assignable. Closed by stripping <code>:status</code> from
+        <code>quote_update_params</code> (D17). No client ever sent it.</p>
+        <span class="status st-closed">● Closed · :status stripped</span>
+        <div class="src">quotes_controller.rb ~:759–768</div>
+      </div>
+    </div>
+
+    <h3 style="margin:36px 0 6px">The predicate, the exemption, the flag</h3>
+    <div class="reading" style="max-width:var(--measure)">
+      <p><strong>One predicate.</strong> The onboarding-complete flag, the banner flag, and the publish gate all
+      read <code>has_usable_payment_method?</code> (<code>usable?</code> = not deleted, verified, not expired).
+      This closes the expired-card dead-end where a verified-but-expired card reads "complete" but 402s on publish.</p>
+      <p><strong>The exemption.</strong> <code>blocks_publish?</code> = flag enabled <em>and</em> not a super-admin
+      <em>and</em> no usable PM. Super-admins acting on behalf of shippers are never blocked; the D23 indicator
+      keeps them from acting blind.</p>
+      <p><strong>The flag.</strong> <code>FeatureFlags.payment_gate_enabled?</code> is a single global ENV boolean.
+      It is a true kill-switch: with it off, the onboarding task stays blocking, no serializer fields appear, and
+      no 402 can fire. The <code>{flip ON, gate OFF}</code> half-state — which would let card-less shippers publish
+      ungated — is structurally forbidden.</p>
+    </div>
+
+    <h4 style="margin:22px 0 4px">The 402 contract, on the wire</h4>
+    <div class="contract-pair">
+      <div class="cbox">
+        <div class="h">Backend builder — api_response.rb</div>
+<pre>render_error(
+  message,
+  <span class="c402">402</span>,           <span style="color:var(--muted)"># status</span>
+  errors,        <span style="color:var(--muted)"># humanized</span>
+  { error_code: <span class="ck">"payment_method_required"</span>,
+    payment_state: <span class="cs">"none"</span> }  <span style="color:var(--muted)"># meta, verbatim</span>
+)</pre>
+      </div>
+      <div class="cbox">
+        <div class="h">Response body — reaches all clients intact</div>
+<pre>{
+  "success": false,
+  "status": { "code": <span class="c402">402</span>, "message": "…" },
+  "meta": {
+    "error_code": <span class="ck">"payment_method_required"</span>,
+    "payment_state": <span class="cs">"none"</span>
+  }
+}</pre>
+      </div>
+    </div>
+    <p class="reading" style="max-width:var(--measure);font-size:.92rem;color:var(--ink-soft)">
+    The BFF forwards this <code>402</code> body byte-for-byte (verified — <code>proxyToRails</code> reshapes
+    nothing on non-2xx). The dashboard's Next route re-emits status from the body's <code>status.code</code>, so the
+    <code>402</code> survives the axios → Next-route → client round trip with its <code>meta</code> intact.</p>
+  </div>
+</section>
+
+<!-- 6 · RATE ENGINE -->
+<section id="rate-engine">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Does the rate engine need work?</h2></div>
+    <div class="callout" style="max-width:var(--measure)">
+      <span class="k">Definitive answer</span>
+      <p style="font-family:var(--display);font-weight:600;font-size:1.35rem;color:var(--pass);letter-spacing:-.01em">
+      No. The rate service needs zero changes for this feature.</p>
+    </div>
+    <div class="reading">
+      <p>A full-repo grep of <code>motion-rate-service/**/*.py</code> for
+      <code>payment</code>/<code>publish</code>/<code>payment_state</code>/<code>payment_method</code> returns
+      <strong>no hits</strong> — and that is correct. The rate service's only job is
+      <code>stops + vehicle_class → price</code>, which is entirely <em>upstream in time</em> of the publish gate.
+      Onboarding and billing state live only in Rails and are checked only at the Rails publish boundary.</p>
+
+      <p>Three things confirm nothing is left stale by a blocked publish:</p>
+      <ul>
+        <li><strong>Ordering is correct.</strong> In <code>accept</code>, the gate (402) runs strictly before the
+        inline <code>SyncRateRequestJob.perform_now</code>. A card-less publish never reaches the rate-service
+        round-trip — matching plan §5/D13's stated goal of not burning rate-service load on doomed publishes.</li>
+        <li><strong>Relist never re-syncs.</strong> Path B flips status directly on an already-synced quote; it
+        touches pricing only by destroying any <code>negotiated_rate</code>, reverting to the untouched
+        <code>calculated_rate</code>.</li>
+        <li><strong>No orphaning.</strong> A 402-blocked publish leaves the draft's already-linked
+        <code>CalculatedRate</code> undisturbed. The pre-existing <code>CleanupUnlinkedCalculatedRatesJob</code>
+        (unrelated to this feature) covers any stray batch-collision orphans.</li>
+      </ul>
+      <p style="font-size:.92rem;color:var(--muted)">One forward-looking note, not an action item: draft creation
+      and quote-detail GET both call the rate service regardless of payment state, so a card-less shipper making
+      many drafts they can never publish still generates rate-service load. This is pre-existing (drafts are meant
+      to be card-less) and out of scope — flagged only for future cost-abuse consideration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · FINDINGS -->
+<section id="findings">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Findings</h2></div>
+    <p class="lede">Deduped and ranked after adversarial verification. Of a large raw list, two survived as
+    <strong>confirmed blockers</strong>; the rest are minor and mostly pre-existing. <strong>The feature is
+    largely clean</strong> — the security core was probed hard and held.</p>
+
+    <div class="sev-legend">
+      <span><span class="sw crit"></span> Blocker — fix before flag flip</span>
+      <span><span class="sw warn"></span> Minor — UX / gap / regression</span>
+      <span><span class="sw info"></span> Latent / contract-drift</span>
+      <span><span class="sw clean"></span> Verified clean</span>
+    </div>
+
+    <!-- BLOCKER 1 — FIXED -->
+    <div class="finding clean">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="top">
+          <span class="badge clean">Fixed</span><span class="badge cat">Security · open redirect</span>
+          <span class="fid">F-1 · was blocker</span>
+        </div>
+        <h4>Backslash path bypassed the redirect-safety helper → open redirect on promote-dashboard</h4>
+        <div class="loc"><span class="r">motion-dashboard</span> · lib/auth/safe-redirect.ts:11–22 · app/api/auth/promote-dashboard/route.ts:31,38</div>
+        <p><code>isSafePostLoginRedirect()</code> rejects only a <code>//</code> prefix and a <code>://</code>
+        substring — it never checks for backslashes, so <code>/\evil.com</code> passes. <code>new URL(dest, req.url)</code>
+        then resolves a leading <code>\</code> like <code>/</code> for special schemes, yielding
+        <code>https://evil.com/</code>.</p>
+        <div class="row">
+          <span class="rk">Proof</span>
+          <span class="rv">An end-to-end PoC against the real route — <code>GET …/promote-dashboard?dest=%2F%5Cevil.com</code> —
+          returned <code>307</code>, <code>Location: https://evil.com/</code>, <strong>and</strong> rewrote the victim's
+          <code>auth_user</code>/<code>auth_org</code> cookies in the same response. The same flawed helper backs
+          <code>login-form.tsx</code>'s redirect param.</span>
+        </div>
+        <div class="row">
+          <span class="rk">Impact</span>
+          <span class="rv">An attacker link redirects any visitor off-site while rewriting their auth cookies. The plan's
+          "BLOCKER-1 fixed" claim was incomplete.</span>
+        </div>
+        <div class="row">
+          <span class="rk">Fixed</span>
+          <span class="rv fix">Added <code>if (url.includes("\\")) return false;</code> to <code>isSafePostLoginRedirect</code>
+          (hardens every caller, incl. <code>login-form.tsx</code>) + a new <code>safe-redirect.test.ts</code> with
+          backslash PoC cases. Full dashboard suite green.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCKER 2 — FIXED -->
+    <div class="finding clean">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="top">
+          <span class="badge clean">Fixed</span><span class="badge cat">UX · info leak</span>
+          <span class="fid">F-2 · was blocker</span>
+        </div>
+        <h4>Admin-framed card-less warning leaked to the owning shipper on the Unpublish dialog</h4>
+        <div class="loc"><span class="r">motion-dashboard</span> · components/quotes/quote-unpublish-dialog.tsx:68–69 · quote-details.tsx:492</div>
+        <p><code>QuoteUnpublishDialog</code> gates its warning purely on <code>organizationId</code> truthiness —
+        it has no <code>isAdmin</code> prop. <code>quote-details.tsx</code> (rendered for admins <em>and</em> the owning
+        shipper) mounts it with <code>organizationId={initialQuote.organization_id}</code> unconditionally. Since the
+        serializer intentionally exposes <code>payment_setup_required</code>/<code>payment_state</code> to the owning
+        shipper too, a card-less shipper unpublishing their own quote sees the third-person admin copy:
+        <em>"This shipper has no payment method on file."</em></p>
+        <div class="row">
+          <span class="rk">Why it slipped</span>
+          <span class="rv">The commit that "fixed" this leak only patched the sibling <code>QuoteAcceptDialog</code>
+          (which correctly gained an <code>isAdmin</code> prop). The unpublish dialog never received it.
+          <code>quote-actions.tsx</code> and <code>quote-edit-chooser.tsx</code> gate correctly with
+          <code>organizationId={isAdmin ? … : undefined}</code> — only this mount leaks. Zero test coverage of the path.</span>
+        </div>
+        <div class="row">
+          <span class="rk">Fixed</span>
+          <span class="rv fix">Added <code>isAdmin</code> to <code>QuoteUnpublishDialogProps</code>, gated the warning on
+          <code>!!isAdmin</code>, and threaded <code>isAdmin</code> through all three mount sites (quote-details,
+          quote-actions, quote-edit-chooser) + a leak-guard test proving a shipper on their own quote sees nothing.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINOR 3 -->
+    <div class="finding info">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="top">
+          <span class="badge info">Latent</span><span class="badge cat">Contract-drift</span>
+          <span class="fid">F-3</span>
+        </div>
+        <h4>Mobile 402 branch keys off HTTP status alone, not <code>meta.error_code</code></h4>
+        <div class="loc"><span class="r">motion-mobile-app</span> · src/api/client.ts:215–233</div>
+        <p>The client throws <code>PaymentRequiredError</code> for <em>any</em> 402, while both dashboard call sites
+        additionally require <code>meta.error_code === "payment_method_required"</code>. Harmless today
+        (<code>quotes#accept</code> is the only 402 producer in the backend), but a future endpoint reusing 402 would
+        be misclassified as the publish gate.</p>
+        <div class="row"><span class="rk">Fix</span><span class="rv fix">Also check
+        <code>meta.error_code</code> before throwing <code>PaymentRequiredError</code>; otherwise fall through to the
+        generic <code>ApiError</code>. Keeps all three clients' discriminators in lock-step.</span></div>
+      </div>
+    </div>
+
+    <!-- MINOR 4 -->
+    <div class="finding warn">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="top">
+          <span class="badge warn">Minor</span><span class="badge cat">UX · gap</span>
+          <span class="fid">F-4</span>
+        </div>
+        <h4>Mobile unpublish confirm lacks the D21 card-less re-publish warning</h4>
+        <div class="loc"><span class="r">motion-mobile-app</span> · src/components/quote/detail/quote-action-dialog.tsx</div>
+        <p>Only the bid-loss warning renders; there is no conditional payment warning when the gate is active and the
+        shipper has no usable PM (unlike dashboard's dialog, modulo F-2). The static hint "You can edit and re-publish
+        afterward" is factually wrong post-flip — re-publish will 402.</p>
+        <div class="row"><span class="rk">Fix</span><span class="rv fix">Surface a conditional payment warning in the
+        unpublish confirm, mirroring <code>derivePublishChecks</code>.</span></div>
+      </div>
+    </div>
+
+    <!-- MINOR 5 -->
+    <div class="finding warn">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="top">
+          <span class="badge warn">Minor</span><span class="badge cat">UX · inconsistency</span>
+          <span class="fid">F-5</span>
+        </div>
+        <h4>Global banner offers an Add-card CTA even in <code>pending_verification</code> (ACH) state</h4>
+        <div class="loc"><span class="r">motion-dashboard</span> · components/payments/payment-gate-banner.tsx:35–56</div>
+        <p>The publish-gate hook and the create-flow both intentionally hide the add-card affordance while an ACH
+        account verifies. The global banner always renders the CTA, even though its own copy says verification is in
+        progress — an inconsistent signal across the three surfaces of the same feature.</p>
+        <div class="row"><span class="rk">Fix</span><span class="rv fix">Suppress or relabel the CTA when
+        <code>state === "pending_verification"</code>.</span></div>
+      </div>
+    </div>
+
+    <!-- MINOR 6 -->
+    <div class="finding warn">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="top">
+          <span class="badge warn">Minor</span><span class="badge cat">Regression · race</span>
+          <span class="fid">F-6</span>
+        </div>
+        <h4>Onboarding auto-promote can race ahead of the auth-cookie refresh</h4>
+        <div class="loc"><span class="r">motion-dashboard</span> · components/onboarding-hub/onboarding-hub.tsx:88–103,168–180</div>
+        <p>In <code>refetch()</code>, <code>setStatus(next)</code> runs before
+        <code>await refreshUserFromServer()</code>, so the auto-promote effect can <code>router.replace('/dashboard')</code>
+        before the cookie updates — risking <strong>one</strong> extra onboarding↔dashboard bounce. Unlike the D19 loop,
+        it self-heals in one hop.</p>
+        <div class="row"><span class="rk">Fix</span><span class="rv fix"><code>await refreshUserFromServer()</code>
+        before <code>setStatus(next)</code> when just-unlocked.</span></div>
+      </div>
+    </div>
+
+    <!-- MINOR 7 -->
+    <div class="finding warn">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="top">
+          <span class="badge warn">Minor</span><span class="badge cat">Data · analytics</span>
+          <span class="fid">F-7</span>
+        </div>
+        <h4>Card-attach telemetry always logs <code>payment_state: "none"</code></h4>
+        <div class="loc"><span class="r">motion-backend</span> · payment_method_management_service.rb:87–93</div>
+        <p>Every successful attach emits a hardcoded <code>payment_state: "none"</code>, even when the org already had
+        a usable card. Funnel counts can't distinguish first-card conversions from routine additions. Analytics-only;
+        gate logic unaffected.</p>
+        <div class="row"><span class="rk">Fix</span><span class="rv fix">Compute the real prior state
+        (<code>has_usable_payment_method?</code>) before attaching and log it.</span></div>
+      </div>
+    </div>
+
+    <!-- NIT 8 -->
+    <div class="finding info">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="top">
+          <span class="badge info">Nit</span><span class="badge cat">Gap · parity</span>
+          <span class="fid">F-8</span>
+        </div>
+        <h4>promote-dashboard doesn't delete a stale <code>auth_org</code> cookie for the no-org edge case</h4>
+        <div class="loc"><span class="r">motion-dashboard</span> · app/api/auth/promote-dashboard/route.ts:47–52</div>
+        <p><code>refresh/route.ts</code> deletes <code>auth_org</code> when there's no selected org;
+        <code>promote-dashboard</code> only has the set-if-present branch. Unreachable in the normal flow, but the route
+        is directly reachable by URL — a user whose org membership was revoked mid-session keeps a stale cookie.</p>
+        <div class="row"><span class="rk">Fix</span><span class="rv fix">Mirror <code>refresh/route.ts</code>'s
+        delete-when-absent branch.</span></div>
+      </div>
+    </div>
+
+    <!-- CLEAN STRIP -->
+    <div class="clean-strip">
+      <h4><span class="sw clean" style="border-radius:50%"></span> Probed and verified clean</h4>
+      <ul>
+        <li><strong>No bypass path.</strong> Path C (PATCH status) closed; Path B unreachable-but-tested; no fourth
+        publish writer exists anywhere in the codebase.</li>
+        <li><strong>TOCTOU closed.</strong> <code>with_lock</code> re-checks draft-status <em>and</em> the payment
+        predicate inside the lock, with a passing race-simulating spec.</li>
+        <li><strong>No cross-org PII leak.</strong> D23 serializer fields are session-derived and additionally checked
+        against <code>quote.organization_id</code> — three enforcement layers.</li>
+        <li><strong>Flag topology safe.</strong> Single global kill-switch; <code>{flip ON, gate OFF}</code> is
+        structurally impossible; flag-off is byte-identical.</li>
+        <li><strong>Contract mirrored end-to-end.</strong> 402 body, PaymentState enum, and session fields match
+        byte-for-byte across backend, dashboard, and mobile types.</li>
+        <li><strong>No secret leakage.</strong> No SetupIntent <code>client_secret</code> or card data in any log path.</li>
+        <li><strong>Bounded downstream gap (D15).</strong> PM-deleted-after-publish is accepted for v1;
+        <code>AutoChargeJob</code> no-ops gracefully rather than crashing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · ACTION ITEMS -->
+<section id="actions">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Action items</h2></div>
+    <p class="lede">Prioritized against the flag flip. Everything in the first group is a hard precondition.</p>
+
+    <div class="actions">
+      <div class="act-group must">
+        <div class="gh"><span class="gt">Must do — before the flag flips</span><span class="gc">Blockers &amp; flip preconditions</span></div>
+        <div class="act-list">
+          <div class="act done"><span class="box">&check;</span>
+            <span class="txt"><b>Backslash open-redirect fixed</b> (F-1) — backslashes rejected in
+            <span class="m">safe-redirect.ts</span> + test. Also hardens <span class="m">login-form.tsx</span>.</span>
+            <span class="tag2">Done</span></div>
+          <div class="act done"><span class="box">&check;</span>
+            <span class="txt"><b>Unpublish-dialog admin warning gated on <span class="m">isAdmin</span></b> (F-2) — threaded
+            through all 3 mount sites + leak-guard test.</span>
+            <span class="tag2">Done</span></div>
+          <div class="act must"><span class="box"></span>
+            <span class="txt"><b>Confirm the D19 stale-cookie redirect-loop fix is deployed.</b> Existing card-less web
+            sessions must not hard-loop <span class="m">/dashboard ↔ /onboarding</span> at flip time.</span>
+            <span class="tag2">Rollout</span></div>
+          <div class="act must"><span class="box"></span>
+            <span class="txt"><b>Ship &amp; adopt the mobile add-card sheet (4b).</b> Pre-4b builds have no reachable
+            add-card UI post-flip. Deliverable via EAS OTA.</span>
+            <span class="tag2">Rollout</span></div>
+          <div class="act must"><span class="box"></span>
+            <span class="txt"><b>Size the expired-card cohort &amp; send D16 comms</b> before enabling. These orgs publish
+            freely today and get newly 402'd — not a pure relaxation.</span>
+            <span class="tag2">Rollout</span></div>
+          <div class="act must"><span class="box"></span>
+            <span class="txt"><b>Stage enablement:</b> gate ON first (verify no false 402s on carded orgs), then flip ON.
+            Never <span class="m">{flip ON, gate OFF}</span>.</span>
+            <span class="tag2">Rollout</span></div>
+        </div>
+      </div>
+
+      <div class="act-group should">
+        <div class="gh"><span class="gt">Should do — fast-follow</span><span class="gc">Consistency &amp; hardening</span></div>
+        <div class="act-list">
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Harden mobile's 402 discriminator</b> (F-3) to also check <span class="m">meta.error_code</span> —
+            close the contract-drift before any endpoint reuses 402.</span>
+            <span class="tag2">Contract</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Add the D21 card-less warning to the mobile unpublish confirm</b> (F-4) and fix the
+            misleading static hint.</span>
+            <span class="tag2">UX</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Suppress the banner Add-card CTA for <span class="m">pending_verification</span></b> (F-5) to match
+            the other two surfaces.</span>
+            <span class="tag2">UX</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Await the cookie refresh before <span class="m">setStatus</span></b> in the onboarding hub (F-6) to
+            remove the one-hop bounce.</span>
+            <span class="tag2">Race</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Log the real prior <span class="m">payment_state</span></b> on card attach (F-7) so the conversion
+            funnel is accurate.</span>
+            <span class="tag2">Analytics</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Mirror the <span class="m">auth_org</span> cookie cleanup</b> in promote-dashboard (F-8) for the
+            no-org edge case.</span>
+            <span class="tag2">Parity</span></div>
+        </div>
+      </div>
+
+      <div class="act-group defer">
+        <div class="gh"><span class="gt">Deferred — accepted for v1</span><span class="gc">Known &amp; scheduled</span></div>
+        <div class="act-list">
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Run the blast-radius rake</b> on production before flip — count card-less + expired-card
+            shipper cohorts holding drafts (read-only, sizes support impact).</span>
+            <span class="tag2">Pre-flip</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Live flag-ON e2e + device-QA.</b> No environment has run the flag ON end-to-end yet; mobile
+            is not device-QA'd.</span>
+            <span class="tag2">Verification</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Expired-card re-add comms.</b> One-time dismissible explainer for the newly-gated
+            expired-card cohort.</span>
+            <span class="tag2">Comms</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Mobile double-Modal fast-follow.</b> Fold <span class="m">AddCardSheet</span> into
+            <span class="m">SubmissionModal</span> to resolve the Android nav smell.</span>
+            <span class="tag2">Polish</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Downstream PM check (D15).</b> PM-deleted-after-publish accepted for v1; revisit a
+            bid-accept/invoice check post-v1.</span>
+            <span class="tag2">Post-v1</span></div>
+          <div class="act"><span class="box"></span>
+            <span class="txt"><b>Localize the generic publish-failure fallback strings</b> in the Simple Quote Form —
+            pre-existing hardcoded English adjacent to the gate copy.</span>
+            <span class="tag2">i18n</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · OPEN QUESTIONS -->
+<section id="risks">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Open questions &amp; risks</h2></div>
+    <p class="lede">Unresolved decisions and residual risks the sweep surfaced but did not close.</p>
+    <div class="risks">
+      <div class="risk">
+        <div class="q">Region</div>
+        <h4>KSA &amp; nil-region behavior</h4>
+        <p>The gate is region-agnostic. Confirm KSA supports the add-card flow (card-on-file / ACH semantics may
+        differ) and decide handling for legacy <code>nil</code>-region rows before enabling there. (D8)</p>
+      </div>
+      <div class="risk">
+        <div class="q">Cohort rollout</div>
+        <h4>Global-or-nothing today</h4>
+        <p><code>feature_flags.rb</code> is a single global ENV boolean. A staged per-org rollout needs net-new
+        <code>PAYMENT_GATE_ORG_ALLOWLIST</code> parsing (D20); otherwise the flip is all-or-nothing and leans entirely
+        on Phase 0 sizing + comms.</p>
+      </div>
+      <div class="risk">
+        <div class="q">ACH auto-publish</div>
+        <h4>No machinery exists</h4>
+        <p>ACH-pending shows "then hit Publish" — deliberately, because no webhook-triggered publish exists (D22).
+        If product wants auto-publish on verification, that is a new gated draft→pending writer + broadcasts, deferred
+        past v1.</p>
+      </div>
+      <div class="risk">
+        <div class="q">Downstream instrument</div>
+        <h4>Card deleted after publish</h4>
+        <p>The gate fires only at draft→pending. A shipper can publish, delete their only card, and reach
+        delivery/invoicing with no instrument. Accepted for v1 (D15); <code>AutoChargeJob</code> no-ops rather than
+        crashing, but revenue capture is not guaranteed.</p>
+      </div>
+      <div class="risk">
+        <div class="q">Measurement</div>
+        <h4>Conversion lift is log-only</h4>
+        <p>No analytics infra exists — the funnel is structured-log JSON. The success metric (card-attach conversion
+        lift) is only measurable by parsing logs, and F-7 currently mislabels first-card conversions.</p>
+      </div>
+      <div class="risk">
+        <div class="q">Staleness window</div>
+        <h4>Banner &amp; pre-flight lag</h4>
+        <p>Web banner is cookie-driven (≤60s across tabs/devices); mobile refreshes auth only on
+        background→foreground. Both accept a staleness window — the server 402 is the authoritative backstop, so
+        pre-flight must never hard-disable the CTA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Optional Payment-on-File Publish Gate</b> — Engineering Closeout · 2026-07-05 · All work behind <b>PAYMENT_GATE_ENABLED</b> (off = no-op)</div>
+    <div class="repos">
+      <code>motion-backend</code><code>motion-dashboard</code><code>motion-mobile-app</code><code>motion-mobile-bff</code><code>motion-qa-docs</code><code>motion-rate-service</code>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
